@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Tập Sinh Học 9 - Thầy Lâm</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- MathJax Configuration -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            chtml: {
+                displayAlign: 'center'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Custom Styles -->
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            /* background-color removed to use gradient class on body tag */
+        }
+
+        /* Scrollbar customization */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C74375; /* Fuchsia Rose */
+        }
+
+        /* Landing Page Transition Classes */
+        .landing-slide-up {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Tab Active States - Adjusted for Glass Background */
+        .active-tab {
+            border-bottom: 3px solid #C74375;
+            color: #C74375;
+            font-weight: 800;
+            text-shadow: 0 0 1px rgba(255,255,255,0.5);
+        }
+
+        .active-mobile-tab {
+            background-color: rgba(255, 255, 255, 0.5);
+            color: #BF1932;
+            font-weight: 700;
+            border-left: 4px solid #C74375;
+        }
+
+        /* Glassmorphism Utilities */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+        }
+
+        /* Animations for SVGs */
+        @keyframes coil {
+            0% { stroke-dashoffset: 100; }
+            50% { stroke-dashoffset: 0; }
+            100% { stroke-dashoffset: -100; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes divide {
+            0% { transform: translateX(0); }
+            50% { transform: translateX(-20px); }
+            100% { transform: translateX(0); }
+        }
+        
+        @keyframes divide-right {
+            0% { transform: translateX(0); }
+            50% { transform: translateX(20px); }
+            100% { transform: translateX(0); }
+        }
+
+        .animate-coil {
+            animation: coil 3s linear infinite;
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        .chromatid-left {
+            animation: divide 3s ease-in-out infinite;
+        }
+        .chromatid-right {
+            animation: divide-right 3s ease-in-out infinite;
+        }
+
+        /* Quiz Button Styles */
+        .quiz-option {
+            transition: all 0.2s ease;
+        }
+        .quiz-option:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        .quiz-correct {
+            background-color: #d1fae5 !important;
+            border-color: #98B4D4 !important; /* Cerulean */
+        }
+        .quiz-wrong {
+            background-color: #fee2e2 !important;
+            border-color: #BF1932 !important; /* True Red */
+        }
+
+        /* Iframe container */
+        .iframe-container {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 75%; /* 4:3 Aspect Ratio (adjust as needed) */
+        }
+        .iframe-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+    </style>
+</head>
+<body class="text-gray-800 overflow-x-hidden bg-gradient-to-br from-[#98B4D4] via-[#aebdd4] to-[#C74375] bg-fixed bg-no-repeat min-h-screen selection:bg-[#C74375] selection:text-white">
+
+    <!-- LANDING PAGE (BOOK COVER) -->
+    <div id="landing-page" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-[#98B4D4] via-[#aebdd4] to-[#C74375] text-white transition-all duration-700 ease-in-out">
+        <div class="text-center p-8 bg-white/10 backdrop-blur-md rounded-3xl border border-white/30 shadow-2xl max-w-2xl mx-4">
+            <h3 class="text-2xl font-bold mb-2 text-blue-50 uppercase tracking-widest">Sinh Học 9</h3>
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6 drop-shadow-md text-white">Nhiễm Sắc Thể</h1>
+            <div class="w-24 h-1 bg-[#BF1932] mx-auto mb-6 rounded-full"></div>
+            <p class="text-lg md:text-xl mb-8 italic text-blue-50">"Chào mừng đến với thư viện của sự sống."<br>- Thầy Lâm -</p>
+            
+            <button id="start-btn" class="group relative px-8 py-4 bg-[#C74375] rounded-full text-xl font-bold text-white shadow-lg transform transition duration-300 hover:scale-105 hover:shadow-[#C74375]/50 overflow-hidden">
+                <span class="relative z-10">Bắt đầu học ngay</span>
+                <div class="absolute inset-0 h-full w-full scale-0 rounded-full transition-all duration-300 group-hover:scale-100 group-hover:bg-[#BF1932]"></div>
+            </button>
+        </div>
+        <!-- Decorative Elements removed -->
+    </div>
+
+    <!-- MAIN APP CONTENT -->
+    <div id="main-app" class="min-h-screen flex flex-col">
+        
+        <!-- HEADER & NAVIGATION (Glass Effect) -->
+        <header class="bg-white/60 backdrop-blur-md shadow-sm sticky top-0 z-40 border-b border-white/30 transition-all duration-300">
+            <!-- Mobile Header Bar -->
+            <div class="lg:hidden flex justify-between items-center p-4 border-b border-white/20">
+                <div class="flex items-center space-x-2">
+                    <span class="text-2xl">🧬</span>
+                    <span class="font-bold text-[#C74375] text-lg">Thầy Lâm | Sinh 9</span>
+                </div>
+                <button id="hamburger-button" class="text-[#C74375] focus:outline-none p-2 rounded hover:bg-white/30">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+
+            <!-- Desktop Nav (Hidden on Mobile) -->
+            <div class="hidden lg:flex container mx-auto px-6 justify-between items-center h-20">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-white/40 rounded-full flex items-center justify-center text-xl shadow-inner">🧬</div>
+                    <span class="font-bold text-xl text-[#C74375]">Lớp học Thầy Lâm</span>
+                </div>
+                
+                <nav class="flex space-x-8">
+                    <!-- Nav generated via JS or hardcoded below -->
+                    <button onclick="switchTab('intro')" class="desktop-tab-btn active-tab px-1 py-2 text-gray-600 hover:text-[#C74375] font-medium transition-colors">Giới thiệu</button>
+                    <button onclick="switchTab('topic1')" class="desktop-tab-btn px-1 py-2 text-gray-600 hover:text-[#C74375] font-medium transition-colors">Cấu trúc NST</button>
+                    <button onclick="switchTab('topic2')" class="desktop-tab-btn px-1 py-2 text-gray-600 hover:text-[#C74375] font-medium transition-colors">Bộ NST</button>
+                    <button onclick="switchTab('topic3')" class="desktop-tab-btn px-1 py-2 text-gray-600 hover:text-[#C74375] font-medium transition-colors">Chức năng</button>
+                    <button onclick="switchTab('quiz')" class="desktop-tab-btn px-1 py-2 text-gray-600 hover:text-[#C74375] font-medium transition-colors">Kiểm tra</button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- MOBILE SLIDE-OUT MENU (Glass Effect) -->
+        <div id="mobile-menu" class="fixed inset-y-0 left-0 w-64 bg-white/80 backdrop-blur-xl shadow-2xl transform -translate-x-full transition-transform duration-300 ease-in-out z-50 lg:hidden border-r border-white/40">
+            <div class="p-5 flex justify-between items-center border-b border-white/30 bg-white/20">
+                <span class="font-bold text-[#C74375] text-lg">Menu Bài Học</span>
+                <button id="close-menu-button" class="text-gray-500 hover:text-[#BF1932]">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <nav class="flex flex-col p-4 space-y-2">
+                <button onclick="switchTab('intro')" class="mobile-tab-btn active-mobile-tab text-left px-4 py-3 rounded-lg text-gray-700 hover:bg-white/40 transition-colors">Giới thiệu chung</button>
+                <button onclick="switchTab('topic1')" class="mobile-tab-btn text-left px-4 py-3 rounded-lg text-gray-700 hover:bg-white/40 transition-colors">Chủ đề 1: Cấu trúc</button>
+                <button onclick="switchTab('topic2')" class="mobile-tab-btn text-left px-4 py-3 rounded-lg text-gray-700 hover:bg-white/40 transition-colors">Chủ đề 2: Bộ NST</button>
+                <button onclick="switchTab('topic3')" class="mobile-tab-btn text-left px-4 py-3 rounded-lg text-gray-700 hover:bg-white/40 transition-colors">Chủ đề 3: Chức năng</button>
+                <button onclick="switchTab('quiz')" class="mobile-tab-btn text-left px-4 py-3 rounded-lg text-gray-700 hover:bg-white/40 transition-colors font-bold text-[#BF1932]">✍️ Kiểm tra ngay</button>
+            </nav>
+            <div class="absolute bottom-0 w-full p-4 bg-white/30 text-center text-xs text-gray-600">
+                © 2024 Thầy Lâm Sinh Học
+            </div>
+        </div>
+        
+        <!-- OVERLAY FOR MOBILE MENU -->
+        <div id="menu-overlay" class="fixed inset-0 bg-black/20 z-40 hidden lg:hidden backdrop-blur-sm"></div>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="flex-grow container mx-auto px-4 py-8 lg:px-8 max-w-5xl">
+            
+            <!-- TAB: GIỚI THIỆU (Glass Effect) -->
+            <div id="tab-intro" class="tab-content block animate-fade-in">
+                <div class="glass-panel rounded-2xl p-6 md:p-10 border-t-4 border-t-[#C74375]">
+                    <div class="flex flex-col md:flex-row gap-8 items-center">
+                        <div class="w-full md:w-1/3 text-center">
+                            <div class="w-32 h-32 mx-auto bg-white/50 rounded-full flex items-center justify-center text-6xl shadow-lg mb-4 border border-white/50">👨‍🏫</div>
+                            <h3 class="font-bold text-xl text-[#C74375]">Thầy Lâm</h3>
+                            <p class="text-sm text-gray-600 mt-2 font-medium">"Học Sinh học là học cách yêu sự sống"</p>
+                        </div>
+                        <div class="w-full md:w-2/3">
+                            <h2 class="text-3xl font-bold text-[#BF1932] mb-4 drop-shadow-sm">Câu chuyện về "Cuốn sách của sự sống"</h2>
+                            <p class="text-gray-800 leading-relaxed mb-4">
+                                Chào các em! Hôm nay thầy sẽ kể cho các em nghe một câu chuyện ngụ ngôn. 
+                                Hãy tưởng tượng cơ thể chúng ta là một thư viện khổng lồ. Mỗi tế bào là một căn phòng đọc sách. 
+                                Bên trong mỗi căn phòng ấy, có một chiếc tủ an toàn gọi là <strong>Nhân tế bào</strong>.
+                            </p>
+                            <p class="text-gray-800 leading-relaxed mb-4">
+                                Trong chiếc tủ ấy, không chứa vàng bạc, mà chứa những cuốn sách cổ xưa ghi lại toàn bộ bí mật để tạo nên một con người. 
+                                Những cuốn sách ấy được viết bằng một loại ngôn ngữ đặc biệt, và để cho gọn gàng, chúng được cuộn tròn lại thật chặt thành những que nhỏ.
+                                Những chiếc que ấy, chúng ta gọi là <strong>Nhiễm Sắc Thể (NST)</strong>.
+                            </p>
+                            <div class="text-gray-800 font-medium italic bg-white/40 p-4 rounded-lg border-l-4 border-[#98B4D4] shadow-inner">
+                                "Bài học hôm nay, chúng ta sẽ cùng mở khóa chiếc tủ nhân tế bào, lấy những cuốn sách NST ra và đọc xem chúng được cấu tạo như thế nào nhé!"
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 1: CẤU TRÚC NST (Glass Effect) -->
+            <div id="tab-topic1" class="tab-content hidden">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Kiến thức -->
+                    <div class="space-y-6">
+                        <div class="glass-panel rounded-2xl p-6 border-l-4 border-l-[#C74375]">
+                            <h2 class="text-2xl font-bold text-[#C74375] mb-3">1. Cấu trúc hiển vi</h2>
+                            <p class="text-gray-800 mb-3">
+                                Ở kì giữa của quá trình phân bào, NST co ngắn cực đại và có hình dạng đặc trưng nhất.
+                            </p>
+                            <ul class="list-disc list-inside text-gray-800 space-y-2 marker:text-[#C74375]">
+                                <li>Gồm 2 <strong>cromatit</strong> dính nhau ở <strong>tâm động</strong>.</li>
+                                <li>Tâm động là điểm đính NST vào sợi tơ vô sắc.</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="glass-panel rounded-2xl p-6 border-l-4 border-l-[#98B4D4]">
+                            <h2 class="text-2xl font-bold text-[#456b96] mb-3">2. Cấu trúc siêu hiển vi</h2>
+                            <p class="text-gray-800 mb-2">NST được cấu tạo từ chất nhiễm sắc, bao gồm:</p>
+                            <div class="bg-white/50 p-4 rounded-lg font-mono text-sm text-gray-900 border border-white/30 shadow-inner">
+                                DNA + Protein (loại Histon)
+                            </div>
+                            <p class="mt-4 text-sm text-gray-700">
+                                💡 <strong>Ví dụ:</strong> Tưởng tượng DNA là sợi dây điện dài, còn Histon là những lõi nhựa để dây điện quấn quanh cho gọn, tạo thành chuỗi Nucleosome.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Mô phỏng SVG -->
+                    <div class="glass-panel rounded-2xl p-6 flex flex-col items-center justify-center">
+                        <h3 class="text-lg font-bold text-gray-700 mb-4 uppercase text-center tracking-wider">Mô phỏng: Sự co xoắn của NST</h3>
+                        <svg viewBox="0 0 400 300" class="w-full h-auto max-h-64" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Background Cell -->
+                            <circle cx="200" cy="150" r="140" fill="rgba(255,255,255,0.4)" stroke="#98B4D4" stroke-width="2" />
+                            
+                            <!-- DNA Thread (Uncoiled) -->
+                            <path d="M50 150 Q100 50 150 150 T250 150 T350 150" fill="none" stroke="#BF1932" stroke-width="2" opacity="0.5">
+                                <animate attributeName="opacity" values="0.8;0;0.8" dur="4s" repeatCount="indefinite" />
+                            </path>
+
+                            <!-- Histones -->
+                            <g class="animate-float">
+                                <circle cx="180" cy="140" r="10" fill="#98B4D4" />
+                                <circle cx="220" cy="160" r="10" fill="#98B4D4" />
+                                <circle cx="200" cy="120" r="10" fill="#98B4D4" />
+                            </g>
+
+                            <!-- Chromosome Structure (Coiled) -->
+                            <g transform="translate(150, 50)">
+                                <!-- Chromatid 1 -->
+                                <path d="M30 20 Q60 20 60 100 Q60 180 30 180 Q0 180 0 100 Q0 20 30 20" fill="#C74375" stroke="#BF1932" stroke-width="2" opacity="0">
+                                    <animate attributeName="opacity" values="0;1;0" dur="4s" repeatCount="indefinite" />
+                                </path>
+                                <!-- Chromatid 2 -->
+                                <path d="M70 20 Q100 20 100 100 Q100 180 70 180 Q40 180 40 100 Q40 20 70 20" fill="#C74375" stroke="#BF1932" stroke-width="2" opacity="0">
+                                    <animate attributeName="opacity" values="0;1;0" dur="4s" repeatCount="indefinite" />
+                                </path>
+                                <!-- Centromere -->
+                                <circle cx="50" cy="100" r="8" fill="#98B4D4" opacity="0">
+                                    <animate attributeName="opacity" values="0;1;0" dur="4s" repeatCount="indefinite" />
+                                </circle>
+                            </g>
+                            
+                            <text x="200" y="270" text-anchor="middle" font-size="14" fill="#C74375" font-weight="bold">DNA + Histon $\rightarrow$ NST co ngắn</text>
+                        </svg>
+                        <p class="text-xs text-center text-gray-600 mt-2 font-medium">Hoạt ảnh minh họa quá trình đóng gói DNA thành NST</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: BỘ NHIỄM SẮC THỂ (Glass Effect) -->
+            <div id="tab-topic2" class="tab-content hidden">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Kiến thức -->
+                    <div class="space-y-6">
+                        <div class="glass-panel rounded-2xl p-6 border-l-4 border-l-[#98B4D4]">
+                            <h2 class="text-2xl font-bold text-[#456b96] mb-3">1. Khái niệm</h2>
+                            <ul class="list-disc list-inside text-gray-800 space-y-3 marker:text-[#98B4D4]">
+                                <li>Trong tế bào sinh dưỡng (tế bào xoma), NST tồn tại thành từng cặp <strong>tương đồng</strong> (giống nhau về hình dạng, kích thước).</li>
+                                <li><strong>Bộ NST lưỡng bội ($2n$):</strong> Chứa các cặp NST tương đồng.</li>
+                                <li><strong>Bộ NST đơn bội ($n$):</strong> Chứa 1 NST của mỗi cặp (có trong giao tử).</li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-panel rounded-2xl p-6 border border-white/40 bg-[#C74375]/10">
+                            <h3 class="font-bold text-[#C74375] flex items-center gap-2">
+                                <span>📚</span> Ví dụ đặc trưng
+                            </h3>
+                            <div class="mt-4 grid grid-cols-2 gap-4">
+                                <div class="bg-white/60 p-3 rounded shadow-sm text-center border border-white/50">
+                                    <p class="text-sm text-gray-600">Người</p>
+                                    <p class="font-bold text-xl text-[#456b96]">$2n = 46$</p>
+                                </div>
+                                <div class="bg-white/60 p-3 rounded shadow-sm text-center border border-white/50">
+                                    <p class="text-sm text-gray-600">Ruồi giấm</p>
+                                    <p class="font-bold text-xl text-[#456b96]">$2n = 8$</p>
+                                </div>
+                            </div>
+                            <p class="mt-4 text-xs italic text-gray-700 text-center font-medium">
+                                "Số lượng NST không phản ánh trình độ tiến hóa của loài."
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Mô phỏng SVG -->
+                    <div class="glass-panel rounded-2xl p-6 flex flex-col items-center justify-center">
+                        <h3 class="text-lg font-bold text-gray-700 mb-4 uppercase text-center tracking-wider">Cặp Tương Đồng</h3>
+                        <svg viewBox="0 0 400 250" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Background -->
+                            <rect x="20" y="20" width="360" height="210" rx="15" fill="rgba(255,255,255,0.4)" stroke="#e2e8f0" stroke-width="2" />
+                            
+                            <!-- Paternal Chromosome (Blue) -->
+                            <g transform="translate(120, 50)">
+                                <path d="M10 10 L10 120" stroke="#98B4D4" stroke-width="12" stroke-linecap="round" />
+                                <circle cx="10" cy="65" r="4" fill="#698BB0" />
+                                <text x="10" y="150" text-anchor="middle" font-size="12" fill="#587ea0" font-weight="bold">Bố</text>
+                            </g>
+
+                            <!-- Maternal Chromosome (Pink) -->
+                            <g transform="translate(180, 50)">
+                                <path d="M10 10 L10 120" stroke="#C74375" stroke-width="12" stroke-linecap="round" />
+                                <circle cx="10" cy="65" r="4" fill="#A02A55" />
+                                <text x="10" y="150" text-anchor="middle" font-size="12" fill="#C74375" font-weight="bold">Mẹ</text>
+                            </g>
+
+                            <!-- Text equation -->
+                            <text x="300" y="100" text-anchor="middle" font-size="20" font-weight="bold" fill="#374151">$2n$</text>
+                            <text x="300" y="125" text-anchor="middle" font-size="12" fill="#6b7280">(Cặp tương đồng)</text>
+                        </svg>
+                        <p class="text-xs text-center text-gray-600 mt-2 font-medium">Một chiếc từ bố, một chiếc từ mẹ tạo thành cặp tương đồng</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: CHỨC NĂNG (Glass Effect) -->
+            <div id="tab-topic3" class="tab-content hidden">
+                 <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Kiến thức -->
+                    <div class="space-y-6">
+                        <div class="glass-panel rounded-2xl p-6 border-l-4 border-l-[#BF1932]">
+                            <h2 class="text-2xl font-bold text-[#BF1932] mb-3">Chức năng di truyền</h2>
+                            <p class="text-gray-800 leading-relaxed mb-4">
+                                NST là cấu trúc mang gen. Nhờ sự tự nhân đôi của DNA dẫn đến sự tự nhân đôi của NST, kết hợp với sự phân li và tổ hợp trong nguyên phân, giảm phân và thụ tinh.
+                            </p>
+                            <div class="space-y-3">
+                                <div class="flex items-start gap-3">
+                                    <span class="bg-[#C74375]/20 text-[#C74375] font-bold px-2 py-1 rounded text-sm shadow-sm border border-[#C74375]/30">Nguyên phân</span>
+                                    <p class="text-sm text-gray-800">Giữ nguyên bộ NST ($2n \rightarrow 2n$). Giúp cơ thể lớn lên.</p>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <span class="bg-[#98B4D4]/20 text-[#456b96] font-bold px-2 py-1 rounded text-sm shadow-sm border border-[#98B4D4]/30">Giảm phân</span>
+                                    <p class="text-sm text-gray-800">Giảm bộ NST đi một nửa ($2n \rightarrow n$). Tạo giao tử.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mô phỏng SVG -->
+                    <div class="glass-panel rounded-2xl p-6 flex flex-col items-center justify-center">
+                        <h3 class="text-lg font-bold text-gray-700 mb-4 uppercase text-center tracking-wider">Mô phỏng: NST phân li</h3>
+                        <svg viewBox="0 0 400 250" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Cell Boundary -->
+                            <ellipse cx="200" cy="125" rx="180" ry="110" fill="rgba(255,255,255,0.4)" stroke="#e9d5ff" stroke-width="2" stroke-dasharray="5,5" />
+                            
+                            <!-- Spindle Fibers -->
+                            <line x1="20" y1="125" x2="200" y2="125" stroke="#d1d5db" stroke-width="1" />
+                            <line x1="380" y1="125" x2="200" y2="125" stroke="#d1d5db" stroke-width="1" />
+
+                            <!-- Separating Chromosomes -->
+                            <g transform="translate(200, 125)">
+                                <!-- Left Chromatid moving left -->
+                                <g class="chromatid-left">
+                                    <path d="M-5 -20 Q-15 -10 -15 0 Q-15 10 -5 20" fill="none" stroke="#BF1932" stroke-width="5" stroke-linecap="round"/>
+                                </g>
+                                <!-- Right Chromatid moving right -->
+                                <g class="chromatid-right">
+                                    <path d="M5 -20 Q15 -10 15 0 Q15 10 5 20" fill="none" stroke="#BF1932" stroke-width="5" stroke-linecap="round"/>
+                                </g>
+                            </g>
+                            
+                            <text x="200" y="220" text-anchor="middle" font-size="12" fill="#6b7280" font-weight="bold">Kì sau: Các cromatit tách nhau ra về 2 cực</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB QUIZ: KIỂM TRA (Glass Effect) -->
+            <div id="tab-quiz" class="tab-content hidden h-full">
+                <div class="glass-panel rounded-2xl p-1 border-t-4 border-[#BF1932] h-full min-h-[600px] flex flex-col">
+                    <div class="p-4 border-b border-gray-200/50 flex justify-between items-center bg-white/40 rounded-t-xl">
+                        <h2 class="text-xl font-bold text-[#BF1932] drop-shadow-sm">✍️ Bài kiểm tra trắc nghiệm</h2>
+                        <span class="text-sm text-[#BF1932] bg-white/60 px-3 py-1 rounded-full font-semibold shadow-sm">Live Test</span>
+                    </div>
+                    
+                    <div class="iframe-container flex-grow h-full bg-white/20">
+                        <iframe src="https://bio9-20251124.netlify.app/" allowfullscreen title="Bài kiểm tra sinh học"></iframe>
+                    </div>
+                    
+                    <div class="p-4 text-center">
+                        <p class="text-sm text-gray-600 italic font-medium">Nếu bài kiểm tra không tải, hãy nhấn tải lại trang hoặc kiểm tra kết nối mạng.</p>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- FOOTER (Glass Effect) -->
+        <footer class="bg-white/40 backdrop-blur-md border-t border-white/30 py-6 mt-8">
+            <div class="container mx-auto px-4 text-center">
+                
+            </div>
+        </footer>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+        <script>
+        // 1. Landing Page Logic
+        const startBtn = document.getElementById('start-btn');
+        const landingPage = document.getElementById('landing-page');
+        const mainApp = document.getElementById('main-app');
+
+        startBtn.addEventListener('click', () => {
+            landingPage.classList.add('landing-slide-up');
+            // Allow main content to be interactive immediately but visually revealed
+            setTimeout(() => {
+                landingPage.style.display = 'none';
+            }, 700);
+        });
+
+        // 2. Tab Switching Logic
+        function switchTab(tabId) {
+            // Hide all tab contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.add('hidden'));
+
+            // Show selected tab content
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            // Update Desktop Tabs
+            const desktopBtns = document.querySelectorAll('.desktop-tab-btn');
+            desktopBtns.forEach(btn => {
+                btn.classList.remove('active-tab');
+                btn.classList.add('text-gray-500');
+                // Check if this button's onclick matches the tabId
+                if(btn.getAttribute('onclick').includes(tabId)) {
+                    btn.classList.add('active-tab');
+                    btn.classList.remove('text-gray-500');
+                }
+            });
+
+            // Update Mobile Tabs
+            const mobileBtns = document.querySelectorAll('.mobile-tab-btn');
+            mobileBtns.forEach(btn => {
+                btn.classList.remove('active-mobile-tab');
+                // Check if this button's onclick matches the tabId
+                if(btn.getAttribute('onclick').includes(tabId)) {
+                    btn.classList.add('active-mobile-tab');
+                }
+            });
+
+            // If MathJax is present, ask it to re-typeset the new visible content
+            if (typeof MathJax !== 'undefined') {
+                MathJax.typesetPromise();
+            }
+
+            // Close mobile menu if open
+            closeMobileMenu();
+        }
+
+        // 3. Mobile Menu Logic
+        const hamburgerBtn = document.getElementById('hamburger-button');
+        const closeMenuBtn = document.getElementById('close-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuOverlay = document.getElementById('menu-overlay');
+
+        function openMobileMenu() {
+            mobileMenu.classList.remove('-translate-x-full');
+            menuOverlay.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        }
+
+        function closeMobileMenu() {
+            mobileMenu.classList.add('-translate-x-full');
+            menuOverlay.classList.add('hidden');
+            document.body.style.overflow = ''; // Restore scrolling
+        }
+
+        hamburgerBtn.addEventListener('click', openMobileMenu);
+        closeMenuBtn.addEventListener('click', closeMobileMenu);
+        menuOverlay.addEventListener('click', closeMobileMenu);
+
+        // Initialize: Show intro tab by default on load (though HTML has it set)
+        document.addEventListener('DOMContentLoaded', () => {
+            // Ensure first tab matches style
+            const firstDesktopBtn = document.querySelector('.desktop-tab-btn');
+            if(firstDesktopBtn && !firstDesktopBtn.classList.contains('active-tab')) {
+                // switchTab('intro'); // Optional: force init
+            }
+        });
+
+    </script>
+</body>
+</html>
